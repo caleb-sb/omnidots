@@ -1,0 +1,6 @@
+[alias]
+  up = "!git remote update -p; git merge --ff-only @{u}"
+
+[user]
+  email = "caleb-sb@users.noreply.github.com"
+  name = "Caleb"
