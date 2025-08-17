@@ -4,3 +4,5 @@
 [user]
   email = "caleb-sb@users.noreply.github.com"
   name = "Caleb"
+[init]
+	defaultBranch = main
