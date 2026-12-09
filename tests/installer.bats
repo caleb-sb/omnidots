@@ -365,6 +365,15 @@ pkg: akmod-nvidia" ]
   refute_match '^pkg: (bluez|blueman)'
 }
 
+@test "Bluetooth: blueman's AutoConnect plugin turned off" {
+  plan_for desktop
+  [ "$status" -eq 0 ]
+  assert_line "run: dbus-run-session -- gsettings set org.blueman.general plugin-list ['!AutoConnect']"
+  plan_for desktop HAS_BLUETOOTH=0
+  [ "$status" -eq 0 ]
+  refute_match 'AutoConnect'
+}
+
 @test "HAS_BACKLIGHT=0 drops brightnessctl" {
   plan_for core-ultra-laptop HAS_BACKLIGHT=0
   [ "$status" -eq 0 ]
