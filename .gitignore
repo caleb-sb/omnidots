@@ -10,3 +10,6 @@ config/git/config.local
 
 # qs-bar's weather location (see config/qs-bar/location.example.json).
 config/qs-bar/location.json
+
+# Saved installer output; holds home paths and the package list.
+install.log
