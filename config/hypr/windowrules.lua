@@ -46,6 +46,27 @@ hl.window_rule({
     no_blur          = true,
 })
 
+---- OpenWhispr recording overlay ----
+
+-- Hide the "Voice Recorder" panel entirely: it keeps running (recording
+-- still works via hotkey/tray) but is shrunk to 1px and fully transparent,
+-- same trick as xwaylandvideobridge below. Delete this block to get it back.
+hl.window_rule({
+    name  = "openwhispr-overlay",
+    match = { class = "^(open-whispr)$", title = "^(Voice Recorder)$" },
+
+    float            = true,
+    pin              = true,
+    opacity          = "0.0 override",
+    max_size         = { 1, 1 },
+    no_blur          = true,
+    no_shadow        = true,
+    border_size      = 0,
+    no_anim          = true,
+    no_initial_focus = true,
+    no_focus         = true,
+})
+
 ---- qs-bar ----
 
 -- Blur behind the see-through bar. ignore_alpha skips the empty, fully

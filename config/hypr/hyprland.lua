@@ -204,3 +204,7 @@ end
 -- Monitor layout, primary output and the lid (see monitors.lua). Last, so it
 -- sees the primary override.lua picks.
 require("monitors").setup()
+
+-- OpenWhispr's dictation toggle. OpenWhispr writes this file itself when its
+-- hotkey changes.
+require("openwhispr-binds")
