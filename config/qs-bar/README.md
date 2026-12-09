@@ -11,6 +11,8 @@ Quickshell bar, built one module at a time. Tokyo Night (night).
     qs -p ~/.config/qs-bar ipc call clipboard toggle   # open/close clipboard history
     qs -p ~/.config/qs-bar ipc call display toggle     # toggle render scale 1.5x <-> 2.5x
     qs -p ~/.config/qs-bar ipc call calendar toggle    # open/close the calendar
+    qs -p ~/.config/qs-bar ipc call weather toggle     # open/close the weather panel
+    qs -p ~/.config/qs-bar ipc call weather refresh    # fetch the forecast now
     qs -p ~/.config/qs-bar ipc call volume up          # also: down, mute (shows the popup)
     qs -p ~/.config/qs-bar ipc call brightness up      # also: down (shows the popup)
 
@@ -109,6 +111,38 @@ The clock sits in the middle of the bar and shows the time and date, e.g.
   away from the current month and jumps back to it.
 - **Layout:** weeks start on the locale's first day, which is Sunday for en_US.
   Weekends are magenta and today is filled blue.
+
+## Weather
+
+A pill just right of the clock shows the current condition and temperature
+in °C. The forecast is MET Norway's Locationforecast API, the data behind
+yr.no.
+
+- **Location:** set in `location.json` next to `shell.qml`. That file is
+  gitignored, so each machine has its own:
+
+      cp ~/.config/qs-bar/location.example.json ~/.config/qs-bar/location.json
+
+  It holds `lat` and `lon` in decimal degrees, rounded to 4 decimals because
+  MET rejects more. Without the file the bar shows no weather and fetches
+  nothing. Editing it fetches for the new place straight away.
+- **Hidden:** the pill hides while there's no forecast, such as when the API
+  can't be reached or the last good fetch is more than 3 hours old.
+- **Panel:** click the pill. The top shows the temperature, condition and
+  today's high and low, and a card with the wind now (km/h and the direction
+  it comes from) and the rain still to come today (mm). Below that are the
+  next 5 days, each with its condition and high/low, tagged "Windy" when the
+  wind reaches about 39 km/h. "View today" swaps the days for the next 12
+  hours: temperature, wind with an arrow pointing where it blows, and mm of
+  rain in that hour.
+- **Fetching:** at most once an hour, or later if the response's `Expires`
+  header says so. A failed fetch retries after 10 minutes. The last forecast
+  is saved to `weather.json` in the Quickshell state dir, so restarting or
+  reloading the bar shows it straight away without fetching again.
+- **Requests:** go through `curl` with a User-Agent naming the bar, as MET
+  requires. MET's data is CC BY 4.0, credited at the bottom of the panel.
+- The logic (reading the forecast, icons and labels, when to fetch next,
+  reading the location) lives in `modules/weather/weather.js`.
 
 ## Workspaces
 

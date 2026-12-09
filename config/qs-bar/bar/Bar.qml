@@ -18,6 +18,7 @@ import qs.modules.media
 import qs.modules.workspaces
 import qs.modules.system
 import qs.modules.tray
+import qs.modules.weather
 
 // The bar. The window is taller than the bar so popouts can live in it;
 // the input mask limits clicks to the bar strip and the open card.
@@ -114,6 +115,19 @@ Variants {
 
             function toggle(): void {
                 popout.toggle("clipboard", clipIcon, clipPanel);
+            }
+        }
+
+        IpcHandler {
+            target: "weather"
+            enabled: win.modelData === PrimaryScreen.screen
+
+            function toggle(): void {
+                if (Weather.shown)
+                    popout.toggle("weather", weatherIcon, weatherPanel);
+            }
+            function refresh(): void {
+                Weather.fetch();
             }
         }
 
@@ -229,6 +243,18 @@ Variants {
                 anchors.centerIn: parent
                 active: popout.open && popout.current === "calendar"
                 onClicked: popout.toggle("calendar", clock, calendarPanel)
+            }
+
+            // Current weather, just right of the clock so the clock stays
+            // centred (hidden while there's no forecast).
+            WeatherIcon {
+                id: weatherIcon
+
+                anchors.left: clock.right
+                anchors.leftMargin: Theme.spacing.large
+                anchors.verticalCenter: parent.verticalCenter
+                active: popout.open && popout.current === "weather"
+                onClicked: popout.toggle("weather", weatherIcon, weatherPanel)
             }
 
             RowLayout {
@@ -370,6 +396,14 @@ Variants {
             id: notifPanel
 
             NotifPanel {
+                onCloseRequested: popout.close()
+            }
+        }
+
+        Component {
+            id: weatherPanel
+
+            WeatherPanel {
                 onCloseRequested: popout.close()
             }
         }

@@ -7,3 +7,6 @@ config/hypr/override.lua
 
 # Per-machine git settings (see config/git/config).
 config/git/config.local
+
+# qs-bar's weather location (see config/qs-bar/location.example.json).
+config/qs-bar/location.json

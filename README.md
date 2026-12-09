@@ -217,7 +217,9 @@ first.
 
 Files that apps rewrite with machine state are gitignored: fish's
 `fish_variables` and OpenWhispr's `hypr/openwhispr-binds.conf`. So is
-`git/config.local`, for per-machine git settings.
+`git/config.local`, for per-machine git settings, and
+`qs-bar/location.json`, the bar's weather location (copy
+`qs-bar/location.example.json`).
 
 ### Per-machine Hyprland settings
 
