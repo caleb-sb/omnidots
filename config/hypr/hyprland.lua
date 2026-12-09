@@ -98,6 +98,12 @@ hl.config({
         enabled = true,
     },
 
+    -- Stay in SDR when a fullscreen app asks for HDR; colour management
+    -- stays on.
+    render = {
+        cm_auto_hdr = 0,
+    },
+
     dwindle = {
         force_split    = 2,
         preserve_split = true,

@@ -140,6 +140,11 @@ deploy_greeter
 deploy_fonts
 deploy_file "$SYSTEM_SRC/omnidots-greeter.sh" /usr/local/bin/omnidots-greeter 755
 deploy_file "$SYSTEM_SRC/greetd.toml" /etc/greetd/config.toml
+# An upgrade that moves greetd's PAM file into /usr/lib/pam.d renames ours to
+# .rpmsave, and greetd falls back to Fedora's fingerprint-enabled stack.
+if [[ -e /etc/pam.d/greetd.rpmsave ]]; then
+  log_warn "An upgrade moved /etc/pam.d/greetd to greetd.rpmsave; redeploying it. Delete the .rpmsave once login unlocks the keyring."
+fi
 deploy_file "$SYSTEM_SRC/greetd.pam" /etc/pam.d/greetd
 
 # greetd and every other display manager are aliased as display-manager.service;
